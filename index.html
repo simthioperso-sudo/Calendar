@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--nav);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 nav{display:flex;gap:4px}nav button{background:#ffffff1f;color:#fff}nav button.on{background:#fff;color:var(--nav)}
-main{max-width:1100px;margin:auto;padding:12px 12px 110px}
+main{max-width:1100px;margin:auto;padding:12px 12px 150px}
 .card{background:#fff;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 4px #2f446518}
 button{font:inherit;border:0;border-radius:10px;padding:6px 11px;background:#dbe5f3;color:var(--ink);cursor:pointer}button.p{background:var(--nav);color:#fff}
 .nv{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px so
 #fov h2{margin:0;font-size:24px}#ft{font-size:clamp(46px,14vw,120px);font-weight:800;color:#8fd3ff;font-variant-numeric:tabular-nums;line-height:1}#fp{font-size:clamp(28px,7vw,56px);font-weight:800;color:#ffd27a}
 #fov .bar{background:#ffffff33;width:min(420px,80%)}#fov button{font-size:18px;padding:12px 22px}
 .gr{display:flex;justify-content:space-between;margin-top:8px}
-footer{position:fixed;bottom:0;left:0;right:0;height:76px;background:#fff;border-top:1px solid var(--line)}
+footer{position:fixed;bottom:0;left:0;right:0;height:112px;background:#fff;border-top:1px solid var(--line)}
 .track{position:relative;margin:30px 26px 0;border-top:2px solid var(--line)}
 .pt{position:absolute;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--nav)}.pt.ok{background:var(--nav)!important}
 .cur{position:absolute;top:-30px;transform:translateX(-50%);color:var(--nav)}
@@ -36,6 +36,17 @@ dialog{border:0;border-radius:16px;max-width:430px;width:92%;padding:16px}label{
 input,select,textarea{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit}input[type=checkbox],input[type=radio]{width:auto}
 .r{display:flex;gap:6px;margin:5px 0}.dw label{display:inline-block;margin-right:6px}
 @media(max-width:700px){.wk{grid-template-columns:1fr}.mg .day{min-height:56px;font-size:10px}}
+footer{overflow:hidden}#fr{overflow-x:auto;height:100%;padding-top:6px}.trk{position:relative;height:100px}
+.ln,.lf{position:absolute;top:22px;height:3px;background:var(--line)}.lf{background:var(--nav)}
+.nd{position:absolute;top:6px;width:84px;text-align:center;cursor:pointer}
+.bl{width:36px;height:36px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border:2px solid var(--nav);color:var(--nav);background:#fff}
+.bl[data-ok]{background:var(--nav);color:#fff}.cu .bl{width:44px;height:44px;margin-top:-4px;animation:pulse 2s infinite}
+.nd small{display:block;font-size:10px;color:var(--mut)}.nd span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.15;padding:0 3px}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #8fb3d955}}@keyframes pop{40%{transform:scale(1.35)}}@keyframes flash{0%{box-shadow:0 0 0 0 #8fb3d9aa}100%{box-shadow:0 0 0 12px #8fb3d900}}@keyframes bl{50%{opacity:.35}}
+.pop input{animation:pop .5s}.pop{animation:flash 1s}.ev svg,.chip svg{vertical-align:-3px}.bd{display:inline-block;background:#dbe5f3;border-radius:10px;padding:1px 9px;font-size:12px}
+.cf{position:fixed;top:-12px;width:7px;height:11px;border-radius:2px;z-index:40;pointer-events:none;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:.2}}
+.clk{position:relative;width:min(78vw,340px)}.clk svg{width:100%;display:block}.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#fov #ft{font-size:clamp(30px,10vw,48px)}#fov #fp{font-size:clamp(20px,6vw,32px)}.win #ft{animation:pop .8s}.ps .clk svg{animation:bl 1.4s infinite}
 </style></head><body><div id="app"></div><div id="nt"></div><div id="fo"></div><dialog id="dl"></dialog>
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),ID=()=>Math.random().toString(36).slice(2,9),q=s=>String(s).replace(/"/g,'&quot;');
@@ -82,15 +93,18 @@ const elp=()=>S.tm?S.tm.acc+(S.tm.run?Date.now()-S.tm.t0:0):0,hms=ms=>{const s=M
 let wl;async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(S.tm&&V.focus)lock();render()}});
-function tg(k){const o=getO(k);if(S.done[k])delete S.done[k];else S.done[k]=o.e-o.s;save()}
+function tg(k){const o=getO(k);if(S.done[k])delete S.done[k];else{S.done[k]=o.e-o.s;V.pop=k;const d=k.split('@')[1];if(d===today()&&resp(d))V.conf=1}save()}
 function tmS(k){if(S.tm&&!confirm('Un minuteur est déjà en cours, l’abandonner ?'))return;S.tm={key:k,acc:0,t0:Date.now(),run:1};V.focus=1;lock();save()}
 function tp(){const t=S.tm;if(t.run){t.acc+=Date.now()-t.t0;t.run=0}else{t.t0=Date.now();t.run=1}save()}
-function tmE(){const t=S.tm;if(!t)return;S.done[t.key]=Math.max(1,Math.round(elp()/60000));S.tm=null;V.focus=0;unlock();save()}
+function tmE(){const t=S.tm;if(!t)return;S.done[t.key]=Math.max(1,Math.round(elp()/60000));V.pop=t.key;{const d=t.key.split('@')[1];if(d===today()&&resp(d))V.conf=1}S.tm=null;V.focus=0;unlock();save()}
 function tick(){const t=S.tm;if(!t)return;const o=getO(t.key),pl=o?(o.e-o.s)*60000:6e4,el=elp(),p=Math.round(100*el/pl);
 document.querySelectorAll('.tk').forEach(x=>x.textContent=hms(el)+' · '+p+' %');
-const a=$('#ft');if(a){a.textContent=hms(el);$('#fp').textContent=p+' %';$('#fb').style.width=Math.min(100,p)+'%'}
-if(t.run&&el>=pl&&V.al!==t.key){V.al=t.key;if(navigator.vibrate)navigator.vibrate([400,200,400])}}
-function fo(){if(!S.tm||!V.focus)return'';const o=getO(S.tm.key);if(!o)return'';return`<div id=fov><small>${C(o.it.cat).n} · ${ft(o.s)}–${ft(o.e)} (${fh(o.e-o.s)} prévus)</small><h2>${o.it.t}</h2><div id=ft>00:00:00</div><div id=fp>0 %</div><div class=bar><i id=fb style="width:0"></i></div><div>${S.tm.run?'':'⏸ En pause'}</div><div class=r style="justify-content:center"><button class=p onclick="tp()">${S.tm.run?'⏸ Pause':'▶ Reprendre'}</button><button class=p style="background:#2e9e6b" onclick="tmE()">Je termine</button></div><button onclick="V.focus=0;render()" style="background:#ffffff22;color:#fff">Réduire</button></div>`}
+const a=$('#ft');if(a){a.textContent=hms(el);$('#fp').textContent=p+' %';const f=p<=100?p/100:((p-100)%100||100)/100,r=$('#fr2');r.setAttribute('stroke-dasharray',(565.5*f)+' 565.5');r.setAttribute('stroke',p<80?'#8fd3ff':p<100?'#ffd27a':'#6fd6a0');$('#fh').setAttribute('transform','rotate('+((el/1000)%60*6)+' 100 100)')}
+if(t.run&&el>=pl&&V.al!==t.key){V.al=t.key;if($('#fov'))$('#fov').classList.add('win');if(navigator.vibrate)navigator.vibrate([400,200,400])}}
+function fo(){if(!S.tm||!V.focus)return'';const o=getO(S.tm.key);if(!o)return'';const c=C(o.it.cat),nx=occ(o.date).find(x=>!C(x.it.cat).x&&x.key!==o.key&&x.s>=o.e);
+return`<div id=fov class="${S.tm.run?'':'ps'}" style="background:linear-gradient(#0d1626ee,#0d1626ee),${c.c}"><small>${c.n} · ${ft(o.s)}–${ft(o.e)} (${fh(o.e-o.s)} prévus)</small><h2>${pic(o.it.cat,26)} ${o.it.t}</h2>
+<div class=clk><svg viewBox="0 0 200 200"><circle cx=100 cy=100 r=90 fill=none stroke="#ffffff22" stroke-width=10 /><circle id=fr2 cx=100 cy=100 r=90 fill=none stroke="#8fd3ff" stroke-width=10 stroke-linecap=round stroke-dasharray="0 565.5" transform="rotate(-90 100 100)"/><g id=fh><circle cx=100 cy=10 r=5 fill="#fff"/></g></svg><div class=ctr><div id=ft>00:00:00</div><div id=fp>0 %</div></div></div>
+<div>${S.tm.run?'':'En pause'}</div><div class=r style="justify-content:center"><button class=p onclick="tp()">${S.tm.run?'⏸ Pause':'▶ Reprendre'}</button><button class=p style="background:#2e9e6b" onclick="tmE()">Je termine</button></div>${nx?`<small>Ensuite : ${nx.it.t} à ${ft(nx.s)}</small>`:''}<button onclick="V.focus=0;render()" style="background:#ffffff22;color:#fff">Réduire</button></div>`}
 function cm(k){const v=prompt('Durée réalisée (en minutes) :',S.done[k]);if(v!=null&&+v>0){S.done[k]=+v;save()}}
 function sk(k){S.skip[k]=1;save()}
 function toBuf(k){const o=getO(k);if(!o)return;const b=occ(o.date).find(x=>x.it.cat==='tamp'),d=o.e-o.s;
@@ -135,13 +149,84 @@ function im(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.pa
 function rs(){localStorage.removeItem('fbcfg');localStorage.removeItem('local');location.reload()}
 function go(n){if(V.tab=='j')V.d=addD(V.d,n);else if(V.tab=='s')V.wk=addD(V.wk,7*n);else if(V.tab=='m'){const a=V.mo.split('-'),d=new Date(+a[0],a[1]-1+n,1);V.mo=d.getFullYear()+'-'+pad(d.getMonth()+1)}else V.y+=n;render()}
 const nv=t=>`<div class=nv><button onclick="go(-1)">◀</button><b>${t}</b><button onclick="go(1)">▶</button><button onclick="V.d=today();V.wk=mon(V.d);V.mo=V.d.slice(0,7);V.y=+V.d.slice(0,4);render()">Aujourd’hui</button></div>`;
-function chip(o){const c=C(o.it.cat);return`<div class="chip ${S.done[o.key]?'done':''}" draggable="true" data-k="${o.key}" ondragstart="event.dataTransfer.setData('text',this.dataset.k)" style="background:${c.c}" onclick="event.stopPropagation();ed('${o.key}')">${ft(o.s)} ${o.it.t}</div>`}
+function chip(o){const c=C(o.it.cat);return`<div class="chip ${S.done[o.key]?'done':''}" draggable="true" data-k="${o.key}" ondragstart="event.dataTransfer.setData('text',this.dataset.k)" style="background:${c.c}" onclick="event.stopPropagation();ed('${o.key}')">${pic(o.it.cat,11)} ${ft(o.s)} ${o.it.t}</div>`}
 /* ---- vues ---- */
-function vJ(){const d=V.d,t=today(),isT=d===t,now=nowM(),os=occ(d),al=os.filter(o=>!C(o.it.cat).x),ts=os.filter(trk),dn=ts.filter(o=>S.done[o.key]).length,pc=ts.length?Math.round(100*dn/ts.length):0,st=streak();
+const ICO={cours:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/>',trajet:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M4 11h16M7 19v-3M17 19v-3"/>',part:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',cases:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',rev:'<path d="M3 5h7a2 2 0 012 2v12a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v12a2 2 0 012-2h7z"/>',fin:'<path d="M3 20h18M5 16l4-5 4 3 6-8"/>',geo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',art:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.3.3-2.3 1.7-2.3H18a3 3 0 003-3c0-5-4-10.5-9-10.5z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>',sport:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',lect:'<path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"/><path d="M4 17a3 3 0 013-3h12"/>',ech:'<circle cx="12" cy="7" r="3"/><path d="M9 21h6M10 21l1-8h2l1 8M9 13h6"/>',cur:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>',retro:'<path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/>',libre:'<path d="M6 3v7a2 2 0 002 2v9M10 3v7M8 3v7M17 3c-2 1-3 4-3 7h3v11"/>',tamp:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',ok:'<path d="M5 12l5 5 9-10"/>',def:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
+const pic=(id,z=20)=>`<svg width=${z} height=${z} viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round>${ICO[id]||ICO.def}</svg>`;
+const ring=(p,z,col)=>{const r=z/2-6,c=2*Math.PI*r;return`<svg width=${z} height=${z}><circle cx=${z/2} cy=${z/2} r=${r} fill=none stroke="#e3e9f2" stroke-width=8 /><circle cx=${z/2} cy=${z/2} r=${r} fill=none stroke="${col}" stroke-width=8 stroke-linecap=round stroke-dasharray="${c*Math.min(p,100)/100} ${c}" transform="rotate(-90 ${z/2} ${z/2})"/><text x=50% y=50% text-anchor=middle dominant-baseline=central font-weight=700 font-size=${z/4.5} fill="#27364f">${p} %</text></svg>`};
+function conf(){const cs=['#b9c8e8','#f6d6a8','#b5dcc9','#f2b8c0','#c9c0ea'],f=document.createDocumentFragment();for(let i=0;i<28;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};animation-delay:${Math.random()*.5}s;--x:${(Math.random()-.5)*120}px`;f.appendChild(e)}document.body.appendChild(f);setTimeout(()=>document.querySelectorAll('.cf').forEach(e=>e.remove()),2700)}
+function enc(ts,al,st){const n=ts.length,now=nowM(),dn=ts.filter(o=>S.done[o.key]).length;if(!n)return'';if(dn===n)return'Tout est fait aujourd’hui, bravo'+(st>=3?` · ${st} jours d’affilée`:'');
+const due=ts.filter(o=>o.e<=now),nx=al.find(o=>o.s>now),hb=occ(today()).some(x=>x.it.cat==='tamp'&&x.e>now);
+if(!due.length)return nx?`${n} tâche${n>1?'s':''} aujourd’hui, prochain créneau à ${ft(nx.s)}`:`${n} tâche${n>1?'s':''} aujourd’hui`;
+const dd=due.filter(o=>S.done[o.key]).length,late=due.length-dd;if(!late)return`Tu es à jour : ${dd} tâche${dd>1?'s':''} faite${dd>1?'s':''} sur ${due.length} échue${due.length>1?'s':''}`;
+return`${late} tâche${late>1?'s':''} en retard sur ${due.length} échue${due.length>1?'s':''}`+(hb?', l’heure tampon peut en absorber':'')}
+const RC=[
+"Tableau|Art|Les Ménines (1656)|Diego Vélasquez, musée du Prado|Un jeu de regards et de miroirs qui interroge la place du peintre, du roi et du spectateur",
+"Livre|Géopolitique|Les Prisonniers de la géographie (2015)|Tim Marshall|Comment le relief et les frontières naturelles pèsent sur la politique des grandes puissances",
+"Livre|Finance|Barbarians at the Gate (1989)|Bryan Burrough et John Helyar|Le récit du LBO de RJR Nabisco, parfait pour ton cours de Private Equity",
+"Livre|Sociologie|La Distinction (1979)|Pierre Bourdieu|Comment les goûts culturels reproduisent les différences sociales",
+"Podcast|Histoire|Hardcore History|Dan Carlin|Des épisodes longs et immersifs sur un seul événement historique, en anglais",
+"Tableau|Art|Le Radeau de la Méduse (1819)|Théodore Géricault, musée du Louvre|Un fait divers politique devenu manifeste du romantisme",
+"Événement|Relations internationales|La conférence de Bandung (1955)|Guerre froide|Les pays d’Asie et d’Afrique récemment indépendants cherchent une voie entre les deux blocs",
+"Livre|Afrique|Dead Aid (2009)|Dambisa Moyo|Un plaidoyer critique contre l’aide au développement, à confronter à d’autres économistes",
+"Émission|Géopolitique|Le Dessous des cartes|Arte|Des cartes commentées pour comprendre un enjeu géopolitique en quelques minutes",
+"Tableau|Art|La Liberté guidant le peuple (1830)|Eugène Delacroix, musée du Louvre|Mélange d’allégorie et de réalité autour de la révolution de Juillet",
+"Livre|Relations internationales|La Diplomatie (1994)|Henry Kissinger|Une histoire de la diplomatie de Richelieu à la guerre froide, racontée par un acteur",
+"Exercice|Finance|Un LBO à la main|Entraînement|Refais un calcul de rendement simple (dette, sortie, TRI) sur un exemple chiffré",
+"Livre|Sociologie|Le Suicide (1897)|Émile Durkheim|Une des premières études sociologiques fondées sur des statistiques",
+"Tableau|Art|Guernica (1937)|Pablo Picasso, Museo Reina Sofía|Une réponse picturale au bombardement d’une ville basque, devenue symbole antiguerre",
+"Événement|Finance|Le système de Bretton Woods (1944)|Histoire monétaire|Les règles de l’après-guerre et pourquoi elles ont cédé en 1971",
+"Concept|Relations internationales|Le soft power|Notion de Joseph Nye|Influence par l’attrait plutôt que par la contrainte : cherche un exemple actuel",
+"Podcast|Histoire|La Fabrique de l’histoire|France Culture|Des entretiens d’historiens sur un thème, une période ou une méthode",
+"Livre|Afrique|The Fortunes of Africa (2014)|Martin Meredith|Une histoire de l’Afrique sur cinq mille ans pour situer les enjeux actuels",
+"Site|Art|Les collections en ligne du Louvre|Musée du Louvre|Prends une œuvre au hasard et rédige une courte étude de cas",
+"Livre|Histoire|Les Origines du totalitarisme (1951)|Hannah Arendt|Une analyse de l’antisémitisme, de l’impérialisme et des régimes totalitaires",
+"Tableau|Art|Le Voyageur contemplant une mer de nuages (vers 1818)|Caspar David Friedrich, Kunsthalle de Hambourg|L’individu face au sublime, image phare du romantisme allemand",
+"Exercice|Géopolitique|Un événement, trois sources|Entraînement|Lis le même événement dans trois médias de pays différents et note les écarts",
+"Livre|Finance|The Intelligent Investor (1949)|Benjamin Graham|La base de l’investissement de valeur : relis la notion de marge de sécurité",
+"Événement|Histoire|La crise de Suez (1956)|Guerre froide|Le moment où Londres et Paris mesurent leur déclin face aux deux superpuissances",
+"Livre|Relations internationales|Destined for War (2017)|Graham Allison|Le « piège de Thucydide » appliqué à la rivalité entre les États-Unis et la Chine",
+"Tableau|Art|Les Chasseurs dans la neige (1565)|Pieter Bruegel l’Ancien, Kunsthistorisches Museum de Vienne|Une scène d’hiver pour observer le quotidien de la société flamande",
+"Concept|Sociologie|Le capital culturel|Notion de Pierre Bourdieu|Cherche un exemple dans ton propre parcours scolaire",
+"Livre|Sociologie|Essai sur le don (1925)|Marcel Mauss|Pourquoi échanger des cadeaux crée des obligations sociales",
+"Événement|Afrique|La conférence de Berlin (1884-1885)|Colonisation|Comment des puissances européennes ont organisé entre elles le partage de l’Afrique",
+"Podcast|Histoire|LSD, La série documentaire|France Culture|Une série en plusieurs épisodes sur un sujet d’histoire ou de société",
+"Tableau|Art|Nighthawks (1942)|Edward Hopper, Art Institute of Chicago|La solitude urbaine américaine, à lire presque comme une étude sociologique",
+"Livre|Relations internationales|The Tragedy of Great Power Politics (2001)|John Mearsheimer|La défense du réalisme offensif, à confronter à ses critiques libérales",
+"Exercice|Finance|Le WACC à voix haute|Entraînement|Réexplique comment il sert à actualiser les flux dans un DCF",
+"Livre|Histoire|La Grande Transformation (1944)|Karl Polanyi|Pourquoi l’idée de marché autorégulé a provoqué des réactions sociales",
+"Podcast|Géopolitique|Affaires étrangères|France Culture|Un entretien avec des spécialistes d’une région ou d’une crise",
+"Tableau|Art|Les Époux Arnolfini (1434)|Jan van Eyck, National Gallery de Londres|Un portrait chargé de symboles et de signes de statut social",
+"Événement|Finance|Les accords du Plaza (1985)|Histoire monétaire|Un exemple de coordination entre grandes puissances pour peser sur les taux de change",
+"Livre|Afrique|How Europe Underdeveloped Africa (1972)|Walter Rodney|Une lecture classique de l’impact de la colonisation sur le développement",
+"Concept|Relations internationales|Le dilemme de sécurité|Notion popularisée par John Herz|Pourquoi chercher plus de sécurité peut rendre un État moins sûr",
+"Tableau|Art|Le Sacre de Napoléon (1805-1807)|Jacques-Louis David, musée du Louvre|Un tableau de propagande : repère ce qui est mis en scène et ce qui est omis",
+"Livre|Sociologie|La Mise en scène de la vie quotidienne (1956)|Erving Goffman|Les interactions du quotidien analysées comme une pièce de théâtre",
+"Événement|Histoire|Le congrès de Vienne (1814-1815)|XIXe siècle|Comment l’Europe a cherché un équilibre des puissances après Napoléon",
+"Livre|Finance|Liar’s Poker (1989)|Michael Lewis|Les coulisses d’une salle de marché dans les années 1980",
+"Tableau|Art|La Ronde de nuit (1642)|Rembrandt, Rijksmuseum|Le portrait collectif d’une milice civique dans la Hollande marchande",
+"Concept|Afrique|La ZLECAf|Union africaine|Un projet de marché continental unique : cherche où en est sa mise en œuvre",
+"Revue|Relations internationales|Foreign Affairs|Council on Foreign Relations|Choisis un article récent et résume sa thèse en trois lignes",
+"Livre|Histoire|De la démocratie en Amérique (1835-1840)|Alexis de Tocqueville|Un regard sur l’égalité et la liberté dans l’Amérique du XIXe siècle",
+"Tableau|Art|Le Déjeuner sur l’herbe (1863)|Édouard Manet, musée d’Orsay|Le scandale d’un Salon qui a marqué un tournant vers l’art moderne",
+"Événement|Finance|La crise financière asiatique (1997)|Histoire financière|Comment une crise de change partie de Thaïlande a touché toute une région",
+"Livre|Relations internationales|Le Choc des civilisations (1996)|Samuel Huntington|Une thèse très discutée : lis-la en notant les critiques qui lui sont adressées",
+"Site|Art|Google Arts & Culture|Google|Choisis une salle de musée et étudie une œuvre en détail pour ton étude de cas",
+"Événement|Histoire|Les traités de Westphalie (1648)|XVIIe siècle|Souvent présentés comme l’origine de la souveraineté des États : vérifie ce qu’en disent les historiens",
+"Tableau|Art|Impression, soleil levant (1872)|Claude Monet, musée Marmottan Monet|L’œuvre qui a donné son nom à l’impressionnisme",
+"Exercice|Curiosité|Une carte par jour|Entraînement|Prends la carte d’un pays que tu connais peu et note trois choses apprises",
+"Tableau|Art|Les Glaneuses (1857)|Jean-François Millet, musée d’Orsay|Le travail des plus pauvres représenté sans idéalisation",
+"Tableau|Art|Le Cri (1893)|Edvard Munch, Nasjonalmuseet d’Oslo|L’angoisse moderne en une seule image",
+"Exercice|Art|Lire l’iconographie|Méthode|Prends une œuvre religieuse et repère les symboles qui identifient chaque personnage"];
+function recOf(d){const n=Math.floor(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5)+(V.ro||0);return RC[((n%RC.length)+RC.length)%RC.length].split('|')}
+function rdn(d){const a=recOf(d);S.rd=S.rd||{};if(S.rd[d]===a[2])delete S.rd[d];else S.rd[d]=a[2];save()}
+function rec(d){const a=recOf(d),rd=S.rd=S.rd||{},cnt=Object.keys(rd).length,ok=rd[d]===a[2];
+return`<div class=card><div class=gr style="margin:0"><b>À explorer aujourd’hui</b><small>${cnt} exploré${cnt>1?'s':''}</small></div><div style="margin-top:8px"><span class="tg important">${a[0]}</span> <small>${a[1]}</small></div><h3 style="margin:6px 0 2px">${a[2]}</h3><small>${a[3]}</small><p style="margin:6px 0">${a[4]}</p><div class=r style="flex-wrap:wrap"><a href="https://www.google.com/search?q=${encodeURIComponent(a[2]+' '+a[3])}" target=_blank rel=noopener><button>Chercher</button></a><button class="${ok?'p':''}" onclick="rdn('${d}')">${ok?'✓ Exploré':'Marquer comme exploré'}</button><button onclick="V.ro=(V.ro||0)+1;render()">Une autre</button></div></div>`}
+function vJ(){const d=V.d,t=today(),isT=d===t,now=nowM(),os=occ(d),al=os.filter(o=>!C(o.it.cat).x),ts=os.filter(trk),dn=ts.filter(o=>S.done[o.key]).length,pc=ts.length?Math.round(100*dn/ts.length):0,st=streak(),em=isT?enc(ts,al,st):'';
 const cur=isT&&al.find(o=>o.s<=now&&now<o.e),nx=isT&&al.find(o=>o.s>now),L=o=>o?`${o.it.t} (${ft(o.s)}–${ft(o.e)})`:'—';
-return nv(pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+`<div class=card><div style="display:flex;justify-content:space-between"><b>${dn}/${ts.length} terminées</b><b>${pc} %</b></div><div class=bar><i style="width:${pc}%"></i></div>${isT?`<p style="margin:8px 0 0"><b>En cours :</b> ${L(cur)}<br><b>Suivante :</b> ${L(nx)}</p>`:''}<p style="margin:6px 0 0"><small>Série : ${st} jour${st>1?'s':''} d’affilée</small></p></div><div class=card>`
+return nv(pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+`<div class=card style="display:flex;gap:14px;align-items:center">${ring(pc,92,'#6f93c4')}<div style="flex:1"><b>${dn}/${ts.length} terminées</b><br><span class=bd>${pic('def',12)} Série : ${st} jour${st>1?'s':''}</span>${isT?`<p style="margin:8px 0 0"><b>En cours :</b> ${L(cur)}<br><b>Suivante :</b> ${L(nx)}</p>`:''}${em?`<p style="margin:6px 0 0"><i><small>${em}</small></i></p>`:''}</div></div><div class=card>`
 +(os.length?os.map(o=>{const c=C(o.it.cat),k=o.key,dn=S.done[k],tr=trk(o),run=S.tm&&S.tm.key===k,pl=o.e-o.s,pst=!tr&&(d<t||(isT&&o.e<=now));
-return`<div class="ev ${dn?'done':''} ${pst?'past':''}" style="border-color:${c.c};background:${c.c}33"><small>${ft(o.s)}<br>${ft(o.e)}</small>${tr?`<input type=checkbox ${dn?'checked':''} onchange="tg('${k}')">`:''}<div style="flex:1;min-width:0" onclick="ed('${k}')"><b>${o.it.t}</b><br><small>${c.n}${dn?' · réalisé '+fh(dn):''}</small></div>${dn?`<button onclick="cm('${k}')">✎</button>`:(tr&&isT?(run?`<b class=tk></b><button onclick="V.focus=1;render()">Focus</button><button class=p onclick="tmE()">Je termine</button>`:`<small>${fh(pl)}</small><button onclick="tmS('${k}')">Je commence</button>`):'')}<span class="tg ${o.it.p}">${o.it.p}</span></div>`}).join(''):'<p>Rien de prévu ce jour, utilise ＋ pour ajouter</p>')+`</div>`}
+return`<div class="ev ${dn?'done':''} ${pst?'past':''} ${V.pop===k?'pop':''}" style="border-color:${c.c};background:${c.c}33"><small>${ft(o.s)}<br>${ft(o.e)}</small>${tr?`<input type=checkbox ${dn?'checked':''} onchange="tg('${k}')">`:''}<div style="flex:1;min-width:0" onclick="ed('${k}')"><b>${pic(o.it.cat,16)} ${o.it.t}</b><br><small>${c.n}${dn?' · réalisé '+fh(dn):''}</small></div>${dn?`<button onclick="cm('${k}')">✎</button>`:(tr&&isT?(run?`<b class=tk></b><button onclick="V.focus=1;render()">Focus</button><button class=p onclick="tmE()">Je termine</button>`:`<small>${fh(pl)}</small><button onclick="tmS('${k}')">Je commence</button>`):'')}<span class="tg ${o.it.p}">${o.it.p}</span></div>`}).join(''):'<p>Rien de prévu ce jour, utilise ＋ pour ajouter</p>')+`</div>`+rec(d)}
 function bil(m){const r={},T={p:0,r:0,d:0,u:0,rp:0},t=today();for(let i=0;i<7;i++){const d=addD(m,i);occ(d).forEach(o=>{if(!trk(o))return;const x=r[o.it.cat]=r[o.it.cat]||{p:0,r:0,m:0},p=o.e-o.s,dn=S.done[o.key];x.p+=p;T.p+=p;if(dn){x.r+=dn;T.r+=dn;T.d++}else if(d<t){x.m++;T.u++}})}
 for(const k in S.rep){const d=k.split('@')[1];if(d>=m&&d<=addD(m,6))T.rp++}return{r,T}}
 function arch(){const b=mon(today());for(let i=1;i<=8;i++){const m=addD(b,-7*i);if(!S.hist[m]){const x=bil(m);if(x.T.p)S.hist[m]={p:x.T.p,r:x.T.r}}}}
@@ -172,14 +257,14 @@ for(const d=new Date(y,0,1);d.getFullYear()==y;d.setDate(d.getDate()+1)){const s
 const cat={},tot={};S.items.forEach(i=>cat[i.id]=i.cat);for(const k in S.done){const a=k.split('@');if(a[1].startsWith(y)&&cat[a[0]])tot[cat[a[0]]]=(tot[cat[a[0]]]||0)+S.done[k]}
 const mx=Math.max(1,...Object.values(tot));
 return nv(y)+`<div class=card><b>Régularité</b><br><small>Série en cours : ${streak()} jour(s) d’affilée · ${rd} jour(s) respecté(s) cette année</small><div class=heat>${h}</div><small>Marine : jour passé · rond : tout fait · rouge : échéance</small></div>`+ecl(String(y),1)+`<div class=card><b>Heures réalisées par catégorie</b>`+Object.keys(tot).map(id=>`<div class=gr><span><i class=dot style="background:${C(id).c}"></i>${C(id).n}</span><span>${fh(tot[id])}</span></div><div class=bar><i style="width:${100*tot[id]/mx}%"></i></div>`).join('')+`</div>`+gl('l')}
-function prog(){const al=occ(V.d).filter(o=>!C(o.it.cat).x),n=al.length;if(!n)return'';const now=nowM(),isT=V.d===today(),pst=V.d<today();let i=isT?al.findIndex(o=>o.e>now):-1;if(isT&&i<0)i=n-1;const L=j=>n>1?100*j/(n-1):50;
-return`<footer><div class=track>${isT?`<span class=cur style="left:${L(i)}%">▼</span>`:''}${al.map((o,j)=>{const ok=trk(o)?S.done[o.key]:(pst||(isT&&o.e<=now));return`<span class="pt ${ok?'ok':''}" style="left:${L(j)}%;background:${C(o.it.cat).c}" title="${o.it.t}"></span><span class=hl style="left:${L(j)}%">${ft(o.s)}</span>`}).join('')}</div></footer>`}
+function prog(){const al=occ(V.d).filter(o=>!C(o.it.cat).x),n=al.length;if(!n)return'';const now=nowM(),isT=V.d===today(),pst=V.d<today();let i=isT?al.findIndex(o=>o.e>now):-1;if(isT&&i<0)i=n-1;const W=84,fl=(i<0?(pst?n-1:0):i)*W;
+return`<footer><div id=fr><div class=trk style="width:${n*W}px"><div class=ln style="left:${W/2}px;width:${(n-1)*W}px"></div><div class=lf style="left:${W/2}px;width:${fl}px"></div>${al.map((o,j)=>{const ok=trk(o)?S.done[o.key]:(pst||(isT&&o.e<=now)),c=C(o.it.cat);return`<div class="nd ${j===i?'cu':''}" style="left:${j*W}px" onclick="ed('${o.key}')"><div class="bl" style="${ok?'':'background:'+c.c}" ${ok?'data-ok=1':''}>${pic(ok?'ok':o.it.cat,j===i?24:20)}</div><small>${ft(o.s)}</small><span>${o.it.t}</span></div>`}).join('')}</div></div></footer>`}
 function render(){const c=localStorage.fbcfg;
 if(!c&&!localStorage.local){$('#app').innerHTML=`<div class=card style="max-width:560px;margin:30px auto"><h2>Configuration</h2><p>Colle ici la configuration Firebase (voir le guide) ou continue sans synchronisation</p><textarea id=cf rows=9></textarea><p><button class=p onclick="cs()">Enregistrer</button> <button onclick="localStorage.local=1;render()">Sans synchronisation</button></p></div>`;return}
 if(V.login){$('#app').innerHTML=`<div class=card style="max-width:420px;margin:60px auto;text-align:center"><h2>Mon Planning</h2><button class=p onclick="login()">Se connecter avec Google</button><p><small>${V.err||''}</small></p></div>`;return}
 const tabs=[['j','Jours'],['s','Semaine'],['m','Mois'],['a','Année']];
-$('#app').innerHTML=`<header><b>${ic()}Planning</b><nav>${tabs.map(t=>`<button class="${V.tab==t[0]?'on':''}" onclick="V.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</nav><span><button onclick="addEv()">＋</button> <button onclick="set()">⚙</button></span></header><main>${{j:vJ,s:vS,m:vM,a:vA}[V.tab]()}</main>`+(V.tab=='j'?prog():'');
-$('#nt').innerHTML=nt();$('#fo').innerHTML=fo();tick()}
+const fr0=$('#fr'),sl=fr0?fr0.scrollLeft:null;$('#app').innerHTML=`<header><b>${ic()}Planning</b><nav>${tabs.map(t=>`<button class="${V.tab==t[0]?'on':''}" onclick="V.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</nav><span><button onclick="addEv()">＋</button> <button onclick="set()">⚙</button></span></header><main>${{j:vJ,s:vS,m:vM,a:vA}[V.tab]()}</main>`+(V.tab=='j'?prog():'');
+$('#nt').innerHTML=nt();$('#fo').innerHTML=fo();const f=$('#fr');if(f){if(sl!=null&&V.fd===V.d)f.scrollLeft=sl;else{const c=f.querySelector('.cu');f.scrollLeft=c?c.offsetLeft-f.clientWidth/2+42:0}V.fd=V.d}V.pop=null;if(V.conf){V.conf=0;conf()}tick()}
 try{S=JSON.parse(localStorage[KEY])}catch(e){}if(!S||!S.items)S=seed();if((S.v||1)<2)mig();
 V={tab:'j',d:today(),wk:mon(today()),mo:today().slice(0,7),y:new Date().getFullYear(),focus:!!S.tm};arch();if(S.tm)lock();
 if(localStorage.fbcfg){try{fb(JSON.parse(localStorage.fbcfg))}catch(e){}}
